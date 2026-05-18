@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyPulse — Live Weather</title>
+    <meta name="description" content="Get real-time weather updates for any city worldwide. Temperature, humidity, wind speed and conditions at your fingertips." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <!-- animated background blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <main class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🌦️</span>
+                <h1>Sky<span class="accent">Pulse</span></h1>
+            </div>
+            <p class="tagline">Real-time weather, any city on Earth</p>
+        </header>
+
+        <!-- Search -->
+        <form method="POST" class="search-form" id="search-form" autocomplete="off">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    name="city"
+                    id="city-input"
+                    placeholder="Enter a city name…"
+                    value="{{ city }}"
+                    required
+                />
+                <button type="submit" id="search-btn">Get Weather</button>
+            </div>
+        </form>
+
+        <!-- Error -->
+        {% if error %}
+        <div class="error-card fade-in" role="alert">
+            <span class="error-icon">⚠️</span>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Weather Result -->
+        {% if weather %}
+        <section class="weather-card fade-in" id="weather-result">
+            <div class="weather-header">
+                <span class="weather-emoji">{{ weather.icon }}</span>
+                <div>
+                    <h2 class="city-name">{{ weather.city }}</h2>
+                    <p class="weather-condition">{{ weather.condition }}</p>
+                    <p class="weather-time">Updated: {{ weather.time }}</p>
+                </div>
+            </div>
+
+            <div class="weather-grid">
+                <div class="stat-card" id="stat-temp">
+                    <div class="stat-icon">🌡️</div>
+                    <div class="stat-value">{{ weather.temperature }}</div>
+                    <div class="stat-label">Temperature</div>
+                </div>
+                <div class="stat-card" id="stat-humidity">
+                    <div class="stat-icon">💧</div>
+                    <div class="stat-value">{{ weather.humidity }}</div>
+                    <div class="stat-label">Humidity</div>
+                </div>
+                <div class="stat-card" id="stat-wind">
+                    <div class="stat-icon">💨</div>
+                    <div class="stat-value">{{ weather.wind_speed }}</div>
+                    <div class="stat-label">Wind Speed</div>
+                </div>
+                <div class="stat-card" id="stat-condition">
+                    <div class="stat-icon">{{ weather.icon }}</div>
+                    <div class="stat-value">{{ weather.condition }}</div>
+                    <div class="stat-label">Condition</div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Attribution -->
+        <footer class="footer">
+            <p>Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> — Free weather API</p>
+        </footer>
+    </main>
+
+    <script>
+        /* tiny focus ring on input */
+        const input = document.getElementById('city-input');
+        input && input.addEventListener('focus', () => input.parentElement.classList.add('focused'));
+        input && input.addEventListener('blur',  () => input.parentElement.classList.remove('focused'));
+    </script>
+</body>
+</html>
